@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nissim Djerroudi – QR Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root { --ink: #1a1a2e; --teal: #16a085; --cream: #f9f6f0; --warm: #e8e0d0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 40px;
+    }
+    .cards { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+    .card {
+      background: white;
+      border: 1px solid var(--warm);
+      border-radius: 4px;
+      padding: 36px 28px 24px;
+      width: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 4px 4px 0px var(--warm);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0px var(--teal); }
+    .card.featured { border: 2px solid var(--teal); box-shadow: 4px 4px 0px var(--teal); }
+    .card-label {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--ink); opacity: 0.4;
+      position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .badge {
+      position: absolute; top: -10px; right: 12px;
+      background: var(--teal); color: white;
+      font-size: 8px; letter-spacing: 1px; padding: 3px 8px; text-transform: uppercase;
+    }
+    .qr-wrap {
+      margin-top: 10px; width: 148px; height: 148px; padding: 5px;
+      border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+    }
+    .qr-wrap canvas, .qr-wrap img { width: 136px !important; height: 136px !important; }
+    .card-name { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--ink); text-align: center; line-height: 1.3; }
+    .card-sub { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); text-align: center; line-height: 1.6; }
+    .card-action { font-size: 8.5px; letter-spacing: 1px; color: #aaa; text-align: center; }
+    .divider { width: 28px; height: 1px; background: var(--warm); }
+    .footer { margin-top: 44px; font-size: 9px; letter-spacing: 3px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <div class="page-title">Nissim Djerroudi · Partager</div>
+  <div class="cards">
+
+    <div class="card featured">
+      <span class="card-label">Curriculum Vitæ</span>
+      <div class="badge">↓ PDF</div>
+      <div class="qr-wrap" id="qr-cv"></div>
+      <div class="card-name">Nissim<br>Djerroudi</div>
+      <div class="divider"></div>
+      <div class="card-sub">AI Solution Architect<br>&amp; Technical Lead</div>
+      <div class="card-action">↗ Google Drive</div>
+    </div>
+
+    <div class="card">
+      <span class="card-label">LinkedIn</span>
+      <div class="qr-wrap" id="qr-linkedin"></div>
+      <div class="card-name">Nissim<br>Djerroudi</div>
+      <div class="divider"></div>
+      <div class="card-sub">Senior Full Stack<br>Engineer</div>
+      <div class="card-action">↗ linkedin.com/in/nissdjerr</div>
+    </div>
+
+    <div class="card">
+      <span class="card-label">Save Contact</span>
+      <div class="qr-wrap" id="qr-vcard"></div>
+      <div class="card-name">Nissim<br>Djerroudi</div>
+      <div class="divider"></div>
+      <div class="card-sub">+212 7 21 54 99 36<br>n.djerrou@gmail.com</div>
+      <div class="card-action">↓ Ajouter aux contacts</div>
+    </div>
+
+  </div>
+  <div class="footer">Scan · Scan · Scan</div>
+
+  <script>
+    const opts = { width:136, height:136, colorDark:"#1a1a2e", colorLight:"#ffffff", correctLevel: QRCode.CorrectLevel.M };
+
+    new QRCode(document.getElementById("qr-cv"), {
+      ...opts,
+      text: "https://drive.google.com/file/d/157KeGoLzpc6ZvhVgIwZ9-6FaRBAP9kz9/view?usp=sharing"
+    });
+
+    new QRCode(document.getElementById("qr-linkedin"), {
+      ...opts,
+      text: "https://linkedin.com/in/nissdjerr"
+    });
+
+    const vcard = ["BEGIN:VCARD","VERSION:3.0","FN:Nissim Djerroudi",
+      "TITLE:AI Solution Architect & Technical Lead",
+      "TEL;TYPE=CELL:+212721549936","EMAIL:n.djerrou@gmail.com",
+      "URL:https://linkedin.com/in/nissdjerr","END:VCARD"].join("\n");
+
+    new QRCode(document.getElementById("qr-vcard"), { ...opts, text: vcard });
+  </script>
+</body>
+</html>
